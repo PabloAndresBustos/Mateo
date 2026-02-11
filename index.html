@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💜</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #f3e5ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        width: 90%;
+        max-width: 400px;
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        z-index: 2;
+    }
+
+    h1 {
+        color: #6a0dad;
+        margin-bottom: 10px;
+    }
+
+    .heart {
+        font-size: 35px;
+        margin: 10px 0;
+    }
+
+    img {
+        width: 200px;
+        max-width: 100%;
+        border-radius: 15px;
+        margin: 15px 0;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 12px 18px;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #yes {
+        background: #b266ff;
+        color: white;
+    }
+
+    #no {
+        background: #ddd;
+    }
+
+    /* 💜 CORAZONES */
+    .floating-heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 6s linear forwards;
+        opacity: 0.8;
+        z-index: 1;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-110vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MÚSICA -->
+<audio id="music" src="golden_hour.mp3" autoplay loop></audio>
+
+<div class="card">
+    <h1>Luisana 💜</h1>
+    <p>¿Querés salir conmigo el <b>14/02</b> por San Valentín?</p>
+    <div class="heart">💜</div>
+
+    <img id="cat" src="gato1.jpg">
+
+    <div class="buttons">
+        <button id="yes">Sí</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<script>
+    let scaleYes = 1;
+    let scaleNo = 1;
+
+    let yesTexts = ["Dale", "Porfa", "Amor acepta"];
+    let textIndex = 0;
+
+    let cats = [
+        "gato1.jpg",
+        "gato2.jpg",
+        "gato3.jpg",
+        "gato4.jpg",
+        "gato5.jpg"
+    ];
+    let catIndex = 0;
+
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const catImg = document.getElementById("cat");
+
+    noBtn.onclick = () => {
+        scaleYes += 0.3;
+        yesBtn.style.transform = `scale(${scaleYes})`;
+
+        scaleNo -= 0.15;
+        if (scaleNo < 0.4) scaleNo = 0.4;
+        noBtn.style.transform = `scale(${scaleNo})`;
+
+        yesBtn.textContent = yesTexts[textIndex];
+        textIndex = (textIndex + 1) % yesTexts.length;
+
+        catIndex = (catIndex + 1) % cats.length;
+        catImg.src = cats[catIndex];
+    };
+
+    yesBtn.onclick = () => {
+        document.body.innerHTML = `
+            <div style="
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+                background:#f3e5ff;
+                text-align:center;
+                padding:20px;">
+                <h1 style="color:#6a0dad; font-size:40px;">
+                    💜 Sabía que ibas a decir que sí 💜
+                </h1>
+            </div>
+        `;
+    };
+
+    // 💜 GENERADOR DE CORAZONES
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.textContent = "💜";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 500);
+
+    // 🎵 Ayuda para celulares
+    document.body.addEventListener("click", () => {
+        document.getElementById("music").play();
+    });
+</script>
+
+</body>
+</html>
